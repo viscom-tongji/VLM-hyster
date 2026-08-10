@@ -1,0 +1,22 @@
+model_name: vlm-hyster
+image_size: 576
+num_classes: 16
+encoder: MedCLIPVisionModelViT
+encoder_layers: [4, 8, 12]
+prompt_template: "the {category} in hysteroscopic image."
+bottom_k_percent: 50
+mask_percent: 25
+distill_weight: 0.75
+optimizer: Adam
+batch_size: 32
+epochs: 100
+weight_decay: 0.0005
+learning_rate: 0.00001
+warmup_epochs: 10
+augmentation:
+  horizontal_flip: true
+  vertical_flip: true
+  rotation_degrees: 15
+  scale_range: [0.85, 1.0]
+  color_jitter: true
+

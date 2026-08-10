@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vlm-hyster"
+version = "1.0.0"
+description = "VLM-hyster: vision-language hysteroscopic surgical scene segmentation"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "Pillow>=9.5",
+  "PyYAML>=6.0",
+  "tqdm>=4.65",
+  "torch>=2.1",
+  "torchvision>=0.16",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+medclip = [
+  "transformers>=4.23.1,<=4.24.0",
+  "medclip @ git+https://github.com/RyanWangZf/MedCLIP.git@main",
+]
+
+[tool.setuptools.packages.find]
+include = ["vlm_hyster*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

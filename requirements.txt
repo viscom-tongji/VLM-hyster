@@ -1,0 +1,8 @@
+numpy>=1.24
+Pillow>=9.5
+PyYAML>=6.0
+tqdm>=4.65
+torch>=2.1
+torchvision>=0.16
+transformers>=4.23.1,<=4.24.0
+medclip @ git+https://github.com/RyanWangZf/MedCLIP.git@main
